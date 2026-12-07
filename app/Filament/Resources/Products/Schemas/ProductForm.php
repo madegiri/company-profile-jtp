@@ -105,6 +105,7 @@ class ProductForm
                                 FileUpload::make('product_thumbnail')
                                     ->label('Thumbnail Produk')
                                     ->image()
+                                    ->imageEditor()
                                     ->disk('public')
                                     ->visibility('public')
                                     ->directory('product-thumbnails')

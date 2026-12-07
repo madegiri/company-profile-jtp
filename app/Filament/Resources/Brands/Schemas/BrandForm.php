@@ -39,6 +39,7 @@ class BrandForm
                 FileUpload::make('brand_logo')
                     ->label('Logo Brand')
                     ->image()
+                    ->imageEditor()
                     ->disk('public')
                     ->visibility('public')
                     ->maxSize(1024)

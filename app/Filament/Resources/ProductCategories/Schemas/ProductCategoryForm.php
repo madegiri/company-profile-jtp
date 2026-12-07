@@ -19,39 +19,39 @@ class ProductCategoryForm
         return $schema
             ->components([
                 Select::make('brand_id')
-                ->label('Nama Brand')
-                ->relationship('brand', 'brand_name')
-                ->searchable()
-                ->preload()
-                ->required(),
+                    ->label('Nama Brand')
+                    ->relationship('brand', 'brand_name')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
 
-            TextInput::make('category_name')
-                ->label('Nama Kategori')
-                ->required()
-                ->maxLength(255)
-                ->unique(
-                    ignoreRecord: true,
-                    modifyRuleUsing: fn (Unique $rule, Get $get) => $rule->where('brand_id', $get('brand_id')),
-                )
-                ->validationMessages([
-                    'unique' => 'Brand ini sudah punya kategori dengan nama tersebut. Jika pernah dihapus, buka filter "Trashed" lalu Restore atau Force Delete datanya.',
-                ])
+                TextInput::make('category_name')
+                    ->label('Nama Kategori')
+                    ->required()
+                    ->maxLength(255)
+                    ->unique(
+                        ignoreRecord: true,
+                        modifyRuleUsing: fn (Unique $rule, Get $get) => $rule->where('brand_id', $get('brand_id')),
+                    )
+                    ->validationMessages([
+                        'unique' => 'Brand ini sudah punya kategori dengan nama tersebut. Jika pernah dihapus, buka filter "Trashed" lalu Restore atau Force Delete datanya.',
+                    ])
 
-                ->rule(function (Get $get, ?Model $record) {
-                    $brandId = $get('brand_id');
+                    ->rule(function (Get $get, ?Model $record) {
+                        $brandId = $get('brand_id');
 
-                    return function (string $attribute, mixed $value, Closure $fail) use ($brandId, $record) {
-                        $exists = ProductCategory::withTrashed()
-                            ->where('brand_id', $brandId)
-                            ->where('slug', Str::slug($value))
-                            ->when($record, fn ($q) => $q->whereKeyNot($record->getKey()))
-                            ->exists();
+                        return function (string $attribute, mixed $value, Closure $fail) use ($brandId, $record) {
+                            $exists = ProductCategory::withTrashed()
+                                ->where('brand_id', $brandId)
+                                ->where('slug', Str::slug($value))
+                                ->when($record, fn ($q) => $q->whereKeyNot($record->getKey()))
+                                ->exists();
 
-                        if ($exists) {
-                            $fail('Nama ini menghasilkan slug yang sama dengan kategori lain di brand ini (termasuk yang sudah dihapus). Gunakan nama yang berbeda.');
-                        }
-                    };
-                }),
+                            if ($exists) {
+                                $fail('Nama ini menghasilkan slug yang sama dengan kategori lain di brand ini (termasuk yang sudah dihapus). Gunakan nama yang berbeda.');
+                            }
+                        };
+                    }),
             ]);
     }
 }

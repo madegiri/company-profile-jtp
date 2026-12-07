@@ -13,16 +13,18 @@ class CompanyClientForm
         return $schema
             ->components([
                 TextInput::make('client_name')
-                ->label('Nama Klien')
-                ->required()
-                ->maxLength(255),
+                    ->label('Nama Klien')
+                    ->required()
+                    ->maxLength(255),
 
-            FileUpload::make('client_logo')
-                ->label('Logo Klien')
-                ->image()
-                ->disk('public')
-                ->visibility('public')
-                ->directory('clients'),
+                FileUpload::make('client_logo')
+                    ->label('Logo Klien')
+                    ->image()
+                    ->maxSize(1024)
+                    ->imageEditor()
+                    ->disk('public')
+                    ->visibility('public')
+                    ->directory('clients'),
             ]);
     }
 }
