@@ -206,7 +206,7 @@
     @endif
 
     @if ($latestNews->isNotEmpty())
-        <section class="section">
+        <section class="section section--tint">
             <div class="container">
                 <div class="section-head">
                     <div>
@@ -229,12 +229,12 @@
 
     @include('public.partials.branches', [
         'branches' => $branches,
-        'bg' => 'section--tint',
         'eyebrow' => 'Jaringan Lokasi',
     ])
 
     @include('public.partials.clients', [
         'clients' => $clients,
+        'bg' => 'section--tint',
         'eyebrow' => 'Kepercayaan & Kolaborasi',
     ])
 @endsection

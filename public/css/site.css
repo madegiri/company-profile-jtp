@@ -273,6 +273,46 @@ button:focus-visible,
     color: var(--jtp-blue);
 }
 
+/* ===== Dropdown produk: logo brand ===== */
+.site-nav .dropdown-item__logo {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: #fff;
+    border: 1px solid var(--jtp-line);
+    border-radius: 8px;
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+}
+.site-nav .dropdown-item__logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Sembunyikan titik kalau item punya logo */
+.site-nav .dropdown-item:has(.dropdown-item__logo)::before {
+    display: none;
+}
+
+.site-nav .dropdown-item:hover .dropdown-item__logo,
+.site-nav .dropdown-item.active .dropdown-item__logo {
+    border-color: rgba(var(--jtp-blue-rgb), 0.35);
+    transform: scale(1.06);
+}
+
+/* Padding item sedikit dirapikan karena sekarang ada kotak logo */
+.site-nav .dropdown-item:has(.dropdown-item__logo) {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+}
+
 /* ===== Hamburger: tiga garis <-> silang (tanpa pantul) ===== */
 .navbar-toggler-custom {
     display: none;
@@ -2773,10 +2813,6 @@ button:focus-visible,
 /* ===== Hero halaman (navy) ===== */
 .page-hero {
     background-color: #04213f;
-    background-image: radial-gradient(
-        rgba(255, 255, 255, 0.06) 1px,
-        transparent 1px
-    );
     background-size: 22px 22px;
     color: #fff;
     padding: 1.75rem 0 2.5rem;
@@ -3797,10 +3833,6 @@ button:focus-visible,
 /* ===== Pencapaian perusahaan ===== */
 .section--navy {
     background-color: var(--jtp-navy);
-    background-image: radial-gradient(
-        rgba(255, 255, 255, 0.05) 1px,
-        transparent 1px
-    );
     background-size: 22px 22px;
     color: #fff;
 }
@@ -3848,9 +3880,7 @@ button:focus-visible,
     cursor: zoom-in;
     transition: transform 0.3s ease;
 }
-.section--tint .achv-card {
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-}
+
 .achv-card__empty {
     position: absolute;
     inset: 0;

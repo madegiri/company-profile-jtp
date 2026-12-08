@@ -57,7 +57,14 @@
                                     @foreach ($navBrands as $brand)
                                         <li>
                                             <a class="dropdown-item {{ request()->is('produk/' . $brand->slug . '*') ? 'active' : '' }}"
-                                            href="{{ url('/produk/' . $brand->slug) }}">{{ $brand->brand_name }}</a>
+                                            href="{{ url('/produk/' . $brand->slug) }}">
+                                                @if ($brand->brand_logo)
+                                                    <span class="dropdown-item__logo" aria-hidden="true">
+                                                        <img src="{{ asset('storage/' . $brand->brand_logo) }}" alt="" loading="lazy">
+                                                    </span>
+                                                @endif
+                                                <span>{{ $brand->brand_name }}</span>
+                                            </a>
                                         </li>
                                     @endforeach
                                 @endif
